@@ -53,6 +53,81 @@ npm run build
 
 ---
 
+## [Unreleased] - 2026-06-12 (continued)
+
+### Dynamic Featured Project
+- Added `featured?: boolean` field to Project interface (`src/data/projects.ts:22`)
+- Marked "Orkestra" as featured project
+- Updated selection logic in `src/App.tsx:52-54` with priority:
+  1. First project with `featured: true`
+  2. First non-Planned project
+  3. First project overall (fallback)
+
+### Dark Mode
+- Added dark theme CSS variables in `src/index.css` (`[data-theme="dark"]` selector)
+- Created `src/components/ThemeToggle.tsx` with animated sun/moon icons
+- Added theme state management in `src/App.tsx`:
+  - `theme` state (light/dark) with localStorage persistence
+  - `toggleTheme()` function
+  - Effect to apply `data-theme` attribute to `<html>`
+- Integrated ThemeToggle in:
+  - `src/components/Topbar.tsx` (desktop header)
+  - `src/components/Sidebar.tsx` (desktop sidebar + mobile drawer)
+- Dark mode colors adjusted for contrast (WCAG AA)
+- Respects `prefers-color-scheme` on first visit
+
+### Files Modified
+
+| File | Changes |
+|------|---------|
+| `src/data/projects.ts` | Added `featured` field, marked Orkestra |
+| `src/App.tsx` | Theme state, persistence, toggle, pass to components |
+| `src/index.css` | Dark theme CSS variables, selection styles |
+| `src/components/ThemeToggle.tsx` | New component |
+| `src/components/Topbar.tsx` | Accept theme/toggle, add ThemeToggle button |
+| `src/components/Sidebar.tsx` | Accept theme/toggle, add ThemeToggle button |
+
+### Build Verification
+```bash
+npm run build
+# ✓ built in 2.35s
+# dist/index.html  433.31 kB │ gzip: 176.04 kB
+```
+
+---
+
+## [Unreleased] - 2026-06-12 (continued)
+
+### Dark Mode — Semantic Color Refactor
+- Replaced all hardcoded colors with semantic Tailwind classes mapping to CSS variables
+- Updated `statusStyles` and `accentStyles` in `src/data/projects.ts` to use semantic classes
+- All components now use: `bg-card`, `bg-paper`, `bg-line`, `text-ink`, `text-muted`, `border-line`, `bg-sage`, `bg-butter`, etc.
+- Dark mode now works correctly across all components (cards, navbar, modals, sidebar, toolbar)
+
+### Files Modified (Dark Mode Refactor)
+
+| File | Changes |
+|------|---------|
+| `src/index.css` | Dark theme CSS variables already present |
+| `src/data/projects.ts` | `statusStyles`, `accentStyles` → semantic classes |
+| `src/components/Topbar.tsx` | All colors → semantic (`bg-paper`, `bg-card`, `text-ink`, `text-muted`, `border-line`) |
+| `src/components/Sidebar.tsx` | All colors → semantic; `CountPill`, `NavItem`, profile card, CTA section |
+| `src/components/Hero.tsx` | All colors → semantic; decorative elements, buttons, stats, featured card |
+| `src/components/ProjectCard.tsx` | Card, tags, footer button → semantic; planned/active variants |
+| `src/components/ProjectModal.tsx` | Overlay, header, content, tags, planned notice, footer → semantic |
+| `src/components/Toolbar.tsx` | Search input, select, chips, reset button → semantic; status options filtered |
+| `src/components/common.tsx` | `Avatar` ring/online indicator → semantic |
+| `src/components/Icon.tsx` | Added `sun` / `moon` icons |
+
+### Build Verification
+```bash
+npm run build
+# ✓ built in 2.54s
+# dist/index.html  431.24 kB │ gzip: 174.49 kB
+```
+
+---
+
 ## Previous History
 
 ### Original Project (rakahub)

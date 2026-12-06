@@ -6,6 +6,7 @@ import {
 import { cn } from "../utils/cn";
 import { Avatar, Brand } from "./common";
 import { Icon, type IconName } from "./Icon";
+import { ThemeToggle } from "./ThemeToggle";
 
 export interface FilterCounts {
   all: number;
@@ -21,6 +22,8 @@ interface SidebarProps {
   onSelect: (filter: CategoryFilter) => void;
   counts: FilterCounts;
   onClose?: () => void;
+  theme: "light" | "dark";
+  onToggleTheme: () => void;
 }
 
 function CountPill({
@@ -35,8 +38,8 @@ function CountPill({
       className={cn(
         "ml-auto min-w-5 rounded-md px-1.5 py-0.5 text-center text-[10.5px] font-medium tabular-nums transition",
         active
-          ? "bg-white text-ink shadow-[0_1px_2px_rgba(32,38,31,0.08)]"
-          : "bg-[#f4f3ed] text-muted group-hover:bg-white"
+          ? "bg-card text-ink shadow-[0_1px_2px_rgba(32,38,31,0.08)]"
+          : "bg-line text-muted group-hover:bg-card"
       )}
     >
       {value}
@@ -67,15 +70,15 @@ function NavItem({
       className={cn(
         "group flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[12.5px] font-medium transition-colors duration-200",
         active
-          ? "bg-[#eef4ea] text-ink"
-          : "text-muted hover:bg-[#f7f6f1] hover:text-ink"
+          ? "bg-sage/30 text-ink"
+          : "text-muted hover:bg-paper hover:text-ink"
       )}
     >
       <span
         className={cn(
           "grid h-[26px] w-[26px] place-items-center rounded-lg border transition",
           active
-            ? "border-[#d9e6d4] bg-white text-[#5c7f63]"
+            ? "border-sage bg-card text-sage-deep"
             : "border-transparent bg-transparent text-muted/80 group-hover:text-ink"
         )}
       >
@@ -88,23 +91,23 @@ function NavItem({
   );
 }
 
-export function Sidebar({ active, onSelect, counts, onClose }: SidebarProps) {
+export function Sidebar({ active, onSelect, counts, onClose, theme, onToggleTheme }: SidebarProps) {
   return (
-    <div className="flex h-full flex-col overflow-hidden bg-white px-4 pb-4 pt-5">
+    <div className="flex h-full flex-col overflow-hidden bg-card px-4 pb-4 pt-5">
       <div className="flex items-center justify-between">
         <Brand />
         <button
           type="button"
           onClick={onClose}
           aria-label="Tutup menu"
-          className="grid h-8 w-8 place-items-center rounded-lg border border-line text-muted transition hover:bg-[#f7f6f1] hover:text-ink lg:hidden"
+          className="grid h-8 w-8 place-items-center rounded-lg border border-line text-muted transition hover:bg-line hover:text-ink lg:hidden"
         >
           <Icon name="close" className="h-4 w-4" />
         </button>
       </div>
 
       <div className="mt-5 flex-1 overflow-y-auto no-scrollbar">
-        <div className="rounded-2xl border border-[#e9e7de] bg-[#f9f8f3] p-3.5">
+        <div className="rounded-2xl border border-line bg-paper p-3.5">
           <div className="flex items-center gap-2.5">
             <Avatar className="h-10 w-10" />
             <div className="min-w-0">
@@ -116,7 +119,7 @@ export function Sidebar({ active, onSelect, counts, onClose }: SidebarProps) {
               </p>
             </div>
             <span
-              className="ml-auto grid h-6 w-6 shrink-0 place-items-center rounded-full border border-[#dce8d7] bg-white text-[#66896c]"
+              className="ml-auto grid h-6 w-6 shrink-0 place-items-center rounded-full border border-sage bg-card text-sage-deep"
               title="Profil terverifikasi"
             >
               <Icon name="check" className="h-3 w-3" strokeWidth={2.2} />
@@ -126,13 +129,13 @@ export function Sidebar({ active, onSelect, counts, onClose }: SidebarProps) {
             Front-end learner &amp; pembuat hal-hal kecil yang semoga berguna.
             Saya merapikan semua project belajar di sini.
           </p>
-          <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#dbe8d6] bg-white/80 px-2 py-1 text-[9.5px] font-medium text-[#5c7f63]">
-            <span className="h-1.5 w-1.5 animate-dot rounded-full bg-[#77a67f]" />
+          <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-sage bg-card/80 px-2 py-1 text-[9.5px] font-medium text-sage-deep">
+            <span className="h-1.5 w-1.5 animate-dot rounded-full bg-sage-deep" />
             Terbuka untuk kolaborasi
           </div>
         </div>
 
-        <p className="mb-2 mt-5 px-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#a2a79e]">
+        <p className="mb-2 mt-5 px-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-muted">
           Jelajahi
         </p>
 
@@ -154,7 +157,7 @@ export function Sidebar({ active, onSelect, counts, onClose }: SidebarProps) {
               onClick={() => onSelect(category.id)}
               dot={
                 active === category.id
-                  ? "bg-[#7ba07f]"
+                  ? "bg-sage-deep"
                   : "bg-transparent"
               }
             />
@@ -169,17 +172,17 @@ export function Sidebar({ active, onSelect, counts, onClose }: SidebarProps) {
           />
         </nav>
 
-        <div className="relative mb-1 mt-5 overflow-hidden rounded-2xl bg-[#232a23] p-4 text-[#f5f3ea]">
+        <div className="relative mb-1 mt-5 overflow-hidden rounded-2xl bg-ink p-4 text-ink">
           <div
             aria-hidden="true"
             className="absolute -right-8 -top-10 h-24 w-24 rounded-full border border-white/10"
           />
           <div
             aria-hidden="true"
-            className="absolute -bottom-12 -left-6 h-24 w-24 rounded-full bg-[#5e7b61]/40 blur-2xl"
+            className="absolute -bottom-12 -left-6 h-24 w-24 rounded-full bg-sage-deep/40 blur-2xl"
           />
           <div className="relative">
-            <span className="inline-flex items-center gap-1.5 text-[9px] font-medium uppercase tracking-[0.16em] text-[#f5f3ea]/55">
+            <span className="inline-flex items-center gap-1.5 text-[9px] font-medium uppercase tracking-[0.16em] text-ink/55">
               <Icon name="sparkles" className="h-3 w-3" />
               Ide &amp; kolaborasi
             </span>
@@ -188,7 +191,7 @@ export function Sidebar({ active, onSelect, counts, onClose }: SidebarProps) {
             </p>
             <a
               href="mailto:halo@tjahwinong.id?subject=Halo%2C%20mari%20berkolaborasi"
-              className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#f5f3ea] px-3 py-2 text-[11.5px] font-semibold text-[#232a23] transition hover:bg-white active:scale-[0.98]"
+              className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-ink-soft px-3 py-2 text-[11.5px] font-semibold text-ink transition hover:bg-white active:scale-[0.98]"
             >
               <Icon name="mail" className="h-3.5 w-3.5" />
               Sapa saya
@@ -204,7 +207,7 @@ export function Sidebar({ active, onSelect, counts, onClose }: SidebarProps) {
             target="_blank"
             rel="noreferrer noopener"
             aria-label="GitHub Raka"
-            className="grid h-7 w-7 place-items-center rounded-lg text-muted transition hover:bg-[#f4f3ed] hover:text-ink"
+            className="grid h-7 w-7 place-items-center rounded-lg text-muted transition hover:bg-line hover:text-ink"
           >
             <Icon name="github" className="h-3.5 w-3.5" />
           </a>
@@ -213,19 +216,24 @@ export function Sidebar({ active, onSelect, counts, onClose }: SidebarProps) {
             target="_blank"
             rel="noreferrer noopener"
             aria-label="Instagram Raka"
-            className="grid h-7 w-7 place-items-center rounded-lg text-muted transition hover:bg-[#f4f3ed] hover:text-ink"
+            className="grid h-7 w-7 place-items-center rounded-lg text-muted transition hover:bg-line hover:text-ink"
           >
             <Icon name="instagram" className="h-3.5 w-3.5" />
           </a>
           <a
             href="mailto:halo@tjahwinong.id"
             aria-label="Kirim email ke Raka"
-            className="grid h-7 w-7 place-items-center rounded-lg text-muted transition hover:bg-[#f4f3ed] hover:text-ink"
+            className="grid h-7 w-7 place-items-center rounded-lg text-muted transition hover:bg-line hover:text-ink"
           >
             <Icon name="mail" className="h-3.5 w-3.5" />
           </a>
+          <ThemeToggle
+            onClick={onToggleTheme}
+            theme={theme}
+            className="grid h-7 w-7 place-items-center rounded-lg text-muted transition hover:bg-line hover:text-ink"
+          />
         </div>
-        <span className="text-[9.5px] tracking-[0.02em] text-[#a2a79e]">
+        <span className="text-[9.5px] tracking-[0.02em] text-muted">
           © 2026 tjahwinong
         </span>
       </div>

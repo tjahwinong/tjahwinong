@@ -55,7 +55,7 @@ export function StatusBadge({
 export function Avatar({
   className,
   online = true,
-  ringClass = "ring-white",
+  ringClass = "ring-card",
 }: {
   className?: string;
   online?: boolean;
@@ -75,7 +75,7 @@ export function Avatar({
         )}
       />
       {online && (
-        <span className="absolute bottom-0 right-0 h-[26%] min-h-2 w-[26%] min-w-2 rounded-full bg-[#6d9f77] ring-2 ring-white" />
+        <span className="absolute bottom-0 right-0 h-[26%] min-h-2 w-[26%] min-w-2 rounded-full bg-sage-deep ring-2 ring-card" />
       )}
     </span>
   );

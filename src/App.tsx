@@ -17,6 +17,17 @@ import {
 import { cn } from "./utils/cn";
 
 const STORAGE_KEY = "tjahwinong.saved.v1";
+const THEME_KEY = "tjahwinong.theme";
+
+function loadTheme(): "light" | "dark" {
+  try {
+    const stored = window.localStorage.getItem(THEME_KEY);
+    if (stored === "light" || stored === "dark") return stored;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+}
 
 function loadSaved(): string[] {
   try {
@@ -47,6 +58,7 @@ export default function App() {
   const [selected, setSelected] = useState<Project | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
+  const [theme, setTheme] = useState<"light" | "dark">(loadTheme);
   const searchRef = useRef<HTMLInputElement>(null);
 
   const featured = projects.find((project) => project.featured) ??
@@ -126,6 +138,15 @@ export default function App() {
   }, [saved]);
 
   useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      window.localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      /* penyimpanan tidak tersedia */
+    }
+  }, [theme]);
+
+  useEffect(() => {
     if (!toast) return;
     const timer = window.setTimeout(() => setToast(null), 2800);
     return () => window.clearTimeout(timer);
@@ -180,6 +201,10 @@ export default function App() {
     });
   };
 
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  };
+
   const resetFilters = () => {
     setActiveFilter("all");
     setQuery("");
@@ -214,6 +239,8 @@ export default function App() {
           active={activeFilter}
           onSelect={handleSidebarSelect}
           counts={counts}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
       </aside>
 
@@ -223,6 +250,8 @@ export default function App() {
           totalProjects={projects.length}
           onOpenMenu={() => setDrawerOpen(true)}
           onFocusSearch={focusSearch}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
 
         <main className="mx-auto w-full max-w-[1280px] px-4 pb-14 pt-4 sm:px-6 sm:pt-6 lg:px-9 lg:pt-7">
@@ -423,6 +452,8 @@ export default function App() {
               onSelect={handleSidebarSelect}
               counts={counts}
               onClose={() => setDrawerOpen(false)}
+              theme={theme}
+              onToggleTheme={toggleTheme}
             />
           </div>
         </div>

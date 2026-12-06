@@ -39,7 +39,7 @@ export function ProjectModal({
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center sm:p-6">
       <div
-        className="absolute inset-0 animate-fade-in bg-[#20261f]/35 backdrop-blur-[3px]"
+        className="absolute inset-0 animate-fade-in bg-ink/35 backdrop-blur-[3px]"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -48,7 +48,7 @@ export function ProjectModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
-        className="relative flex max-h-[92dvh] w-full animate-sheet-in flex-col overflow-hidden rounded-t-3xl border border-line bg-white shadow-float sm:max-w-[540px] sm:rounded-3xl"
+        className="relative flex max-h-[92dvh] w-full animate-sheet-in flex-col overflow-hidden rounded-t-3xl border border-line bg-card shadow-float sm:max-w-[540px] sm:rounded-3xl"
       >
         <div className={cn("relative overflow-hidden px-5 pb-5 pt-5 sm:px-6", accent.soft)}>
           <div
@@ -57,17 +57,17 @@ export function ProjectModal({
           />
           <div
             aria-hidden="true"
-            className="absolute -right-10 -top-14 h-40 w-40 rounded-full border border-white/70"
+            className="absolute -right-10 -top-14 h-40 w-40 rounded-full border border-card/70"
           />
           <div
             aria-hidden="true"
-            className="absolute -right-3 -top-7 h-24 w-24 rounded-full border border-white/60"
+            className="absolute -right-3 -top-7 h-24 w-24 rounded-full border border-card/60"
           />
           <div className="relative flex items-start justify-between gap-4">
             <div className="flex items-center gap-3">
               <span
                 className={cn(
-                  "grid h-12 w-12 place-items-center rounded-2xl border bg-white/80 shadow-soft",
+                  "grid h-12 w-12 place-items-center rounded-2xl border bg-card/80 shadow-soft",
                   accent.tile,
                   accent.text
                 )}
@@ -75,10 +75,10 @@ export function ProjectModal({
                 <Icon name={project.icon} className="h-5 w-5" strokeWidth={1.8} />
               </span>
               <div>
-                <p className="flex items-center gap-1.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#8e948a]">
+                <p className="flex items-center gap-1.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-muted">
                   <span className={cn("h-1.5 w-1.5 rounded-full", accent.dot)} />
                   {category.label}
-                  <span className="text-[#c5c2b6]">/</span>
+                  <span className="text-muted">/</span>
                   {project.year}
                 </p>
                 <p className="mt-1 text-[10.5px] font-medium text-muted">
@@ -91,7 +91,7 @@ export function ProjectModal({
               type="button"
               onClick={onClose}
               aria-label="Tutup pratinjau project"
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/80 bg-white/80 text-[#6f766c] shadow-sm transition hover:bg-white hover:text-ink active:scale-95"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-card/80 bg-card/80 text-muted shadow-sm transition hover:bg-card hover:text-ink active:scale-95"
             >
               <Icon name="close" className="h-4 w-4" />
             </button>
@@ -102,11 +102,11 @@ export function ProjectModal({
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge status={project.status} />
             {planned ? (
-              <span className="rounded-full border border-[#e6e1d4] bg-[#faf7ee] px-2 py-[3px] text-[10px] font-medium text-[#94836a]">
+              <span className="rounded-full border border-butter bg-butter/20 px-2 py-[3px] text-[10px] font-medium text-butter-deep">
                 Dalam rencana
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#e6e1d4] bg-[#faf7ee] px-2 py-[3px] text-[10px] font-medium text-[#94836a]">
+              <span className="inline-flex items-center gap-1 rounded-full border border-sage bg-sage/20 px-2 py-[3px] text-[10px] font-medium text-sage-deep">
                 <Icon name="check" className="h-2.5 w-2.5" strokeWidth={2.2} />
                 Bisa diakses
               </span>
@@ -123,19 +123,19 @@ export function ProjectModal({
             {project.longDescription}
           </p>
 
-          <div className="mt-5 rounded-2xl border border-[#eeede5] bg-[#fbfaf6] p-4">
-            <p className="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#9ba095]">
+          <div className="mt-5 rounded-2xl border border-line bg-paper p-4">
+            <p className="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-muted">
               Yang ada di dalam
             </p>
             <ul className="mt-2.5 space-y-2.5">
               {project.highlights.map((highlight) => (
                 <li
                   key={highlight}
-                  className="flex items-start gap-2.5 text-[12px] leading-snug text-[#535b50]"
+                  className="flex items-start gap-2.5 text-[12px] leading-snug text-muted"
                 >
                   <span
                     className={cn(
-                      "mt-px grid h-4 w-4 shrink-0 place-items-center rounded-full border bg-white",
+                      "mt-px grid h-4 w-4 shrink-0 place-items-center rounded-full border bg-card",
                       accent.tile,
                       accent.text
                     )}
@@ -152,7 +152,7 @@ export function ProjectModal({
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-md border border-[#ebe9e0] bg-white px-2 py-[4px] text-[10px] font-medium text-[#7c8278]"
+                className="rounded-md border border-line bg-card px-2 py-[4px] text-[10px] font-medium text-muted"
               >
                 #{tag.replace(/\s+/g, "")}
               </span>
@@ -160,11 +160,11 @@ export function ProjectModal({
           </div>
 
           {planned && (
-            <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-dashed border-[#ddd5ef] bg-[#f7f4fc] p-3.5">
-              <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-white text-[#7d6ea9]">
+            <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-dashed border-butter bg-butter/20 p-3.5">
+              <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-card text-butter-deep">
                 <Icon name="bell" className="h-3.5 w-3.5" />
               </span>
-              <p className="text-[11.5px] leading-relaxed text-[#6f648c]">
+              <p className="text-[11.5px] leading-relaxed text-butter-deep">
                 Project ini masih dalam tahap rencana. Simpan dulu, nanti kamu
                 bisa menemukannya lagi di menu <strong>Tersimpan</strong>.
               </p>
@@ -172,9 +172,9 @@ export function ProjectModal({
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-line bg-white px-5 py-4 sm:px-6">
+        <div className="flex items-center justify-between gap-3 border-t border-line bg-card px-5 py-4 sm:px-6">
           <div className="min-w-0">
-            <p className="text-[9.5px] uppercase tracking-[0.14em] text-[#a3a89e]">
+            <p className="text-[9.5px] uppercase tracking-[0.14em] text-muted">
               Status
             </p>
             <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-ink">
@@ -186,9 +186,7 @@ export function ProjectModal({
               />
               {project.status === "Planned"
                 ? "Sedang disusun"
-                : project.status === "Completed"
-                  ? "Sudah selesai"
-                  : "Bisa dicoba sekarang"}
+                : "Bisa dicoba sekarang"}
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -199,20 +197,20 @@ export function ProjectModal({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-[11px] font-semibold transition active:scale-[0.98]",
                 saved
-                  ? "border-[#e5d8a9] bg-[#fcf6e1] text-[#977c33]"
-                  : "border-[#e2e0d7] bg-white text-muted hover:bg-[#f8f7f2] hover:text-ink"
+                  ? "border-butter bg-butter/20 text-butter-deep"
+                  : "border-line bg-card text-muted hover:bg-paper hover:text-ink"
               )}
             >
               <Icon
                 name="star"
-                className={cn("h-3.5 w-3.5", saved && "fill-[#e7cd82]")}
+                className={cn("h-3.5 w-3.5", saved && "fill-butter-deep")}
               />
               {saved ? "Tersimpan" : "Simpan"}
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-2 text-[11px] font-semibold text-white transition hover:bg-[#343d34] active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-2 text-[11px] font-semibold text-white transition hover:bg-ink-soft active:scale-[0.98]"
             >
               Selesai
               <Icon name="check" className="h-3.5 w-3.5" strokeWidth={2.2} />

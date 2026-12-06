@@ -44,13 +44,18 @@ const statusOptions: { value: StatusFilter; label: string }[] = [
 
 ---
 
-### 1.3 Dynamic Featured Project
+### 1.3 Dynamic Featured Project ✅ DONE (2026-06-12)
 **Problem:** Hero always shows "Orkestra" (hardcoded in `App.tsx:52`).
 
 **Solution:**
-- Add `featured?: boolean` to Project type
+- Added `featured?: boolean` to Project type
 - Select first `featured: true` project, fallback to first non-Planned
 - Allow multiple featured (carousel?) — future enhancement
+
+**Implementation:**
+- `src/data/projects.ts:22` — added `featured` field
+- `src/data/projects.ts:240` — marked Orkestra as `featured: true`
+- `src/App.tsx:52-54` — priority-based selection logic
 
 ---
 
@@ -101,7 +106,7 @@ Add `Project` schema for rich search results:
 
 ---
 
-## Phase 3: Dark Mode (Medium Priority)
+## Phase 3: Dark Mode ✅ DONE (2026-06-12)
 
 ### 3.1 CSS Variables for Dark Theme
 **File:** `src/index.css`
@@ -149,15 +154,39 @@ Add `Project` schema for rich search results:
 
 ### 3.2 Theme Toggle Component
 **New file:** `src/components/ThemeToggle.tsx`
-- Icon button (sun/moon)
+- Icon button (sun/moon) with animated transitions
 - Click toggles `data-theme` on `<html>`
 - Persists to `localStorage`
 - Respects `prefers-color-scheme` on first visit
 
 ### 3.3 Integration Points
-- `src/App.tsx` — Theme provider/state, apply `data-theme` on mount
-- `src/components/Topbar.tsx` — Toggle button (desktop)
-- `src/components/Sidebar.tsx` — Toggle button (mobile drawer footer)
+- `src/App.tsx` — Theme state, persistence, `data-theme` application
+- `src/components/Topbar.tsx` — Toggle button (desktop header)
+- `src/components/Sidebar.tsx` — Toggle button (desktop sidebar + mobile drawer)
+
+**Build:** 433 KB (176 KB gzipped)
+
+### 3.4 Semantic Color Refactor ✅ DONE (2026-06-12)
+**Problem:** Initial dark mode implementation used hardcoded colors, causing components to remain light-themed in dark mode.
+
+**Solution:** Replaced all hardcoded color values with semantic Tailwind classes that map to CSS variables:
+- `bg-card`, `bg-paper`, `bg-line` for backgrounds
+- `text-ink`, `text-muted` for text
+- `border-line` for borders
+- `bg-sage`, `bg-butter`, `bg-peach`, `bg-sky`, `bg-lilac`, `bg-rose` for accents
+- Updated `statusStyles` and `accentStyles` in `src/data/projects.ts`
+
+**Files Updated:**
+- `src/data/projects.ts` — `statusStyles`, `accentStyles`
+- `src/components/Topbar.tsx`
+- `src/components/Sidebar.tsx`
+- `src/components/Hero.tsx`
+- `src/components/ProjectCard.tsx`
+- `src/components/ProjectModal.tsx`
+- `src/components/Toolbar.tsx` (also filtered status options to Beta/Planned only)
+- `src/components/common.tsx` (`Avatar` ring/indicator)
+
+**Build:** 431 KB (174 KB gzipped)
 
 ---
 
@@ -242,11 +271,12 @@ Track events (privacy-friendly, no cookies):
 | Milestone | Target | Status |
 |-----------|--------|--------|
 | Add project URLs | Week 1 | 🔄 Planned |
-| Fix status filters | Week 1 | 🔄 Planned |
-| Dynamic featured project | Week 1 | 🔄 Planned |
+| Fix status filters | Week 1 | ✅ Done (2026-06-12) |
+| Dynamic featured project | Week 1 | ✅ Done (2026-06-12) |
 | SEO meta tags (OG, Twitter) | Week 2 | 🔄 Planned |
 | JSON-LD structured data | Week 2 | 🔄 Planned |
-| Dark mode | Week 3 | 🔄 Planned |
+| Dark mode | Week 3 | ✅ Done (2026-06-12) |
+| Dark mode semantic refactor | Week 3 | ✅ Done (2026-06-12) |
 | Search highlighting | Week 4 | 🔄 Planned |
 | Keyboard shortcuts help | Week 4 | 🔄 Planned |
 | Analytics | Month 2 | 📋 Backlog |

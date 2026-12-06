@@ -26,6 +26,31 @@
   --shadow-float: 0 24px 60px -28px rgba(32, 38, 31, 0.4);
 }
 
+[data-theme="dark"] {
+  --color-paper: #1a1f19;
+  --color-card: #232a23;
+  --color-ink: #f5f3ea;
+  --color-ink-soft: #d9ded6;
+  --color-muted: #a2a79e;
+  --color-line: #3d453d;
+  --color-sage: #2d4a2f;
+  --color-sage-deep: #8aae8c;
+  --color-peach: #4a2d1a;
+  --color-peach-deep: #dda77f;
+  --color-butter: #4a3f1a;
+  --color-butter-deep: #d9bb63;
+  --color-lilac: #3a2d5a;
+  --color-lilac-deep: #a596cb;
+  --color-sky: #1a3a5a;
+  --color-sky-deep: #8bb4d2;
+  --color-rose: #4a2d30;
+  --color-rose-deep: #d59aa1;
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -20px rgba(0, 0, 0, 0.5);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 38px -24px rgba(0, 0, 0, 0.6);
+  --shadow-float: 0 24px 60px -28px rgba(0, 0, 0, 0.7);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -44,6 +69,11 @@
   ::selection {
     background: #dcebd5;
     color: #20261f;
+  }
+
+  [data-theme="dark"] ::selection {
+    background: #2d4a2f;
+    color: #f5f3ea;
   }
 
   button,
