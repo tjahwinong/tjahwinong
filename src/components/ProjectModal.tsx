@@ -14,6 +14,7 @@ interface ProjectModalProps {
   saved: boolean;
   onClose: () => void;
   onToggleSave: (project: Project) => void;
+  onVisit: (url: string) => void;
 }
 
 export function ProjectModal({
@@ -21,6 +22,7 @@ export function ProjectModal({
   saved,
   onClose,
   onToggleSave,
+  onVisit,
 }: ProjectModalProps) {
   const accent = accentStyles[project.accent];
   const category = categoryById(project.category);
@@ -150,12 +152,18 @@ export function ProjectModal({
 
           <div className="mt-4 flex flex-wrap gap-1.5">
             {project.tags.map((tag) => (
-              <span
+              <button
                 key={tag}
-                className="rounded-md border border-line bg-card px-2 py-[4px] text-[10px] font-medium text-muted"
+                type="button"
+                onClick={() => {
+                  const query = tag.replace(/\s+/g, "");
+                  window.location.href = `/?search=${encodeURIComponent(query)}`;
+                }}
+                className="rounded-md border border-line bg-card px-2 py-[4px] text-[10px] font-medium text-muted transition hover:border-ink hover:text-ink hover:bg-paper active:scale-95"
+                aria-label={`Cari project dengan tag ${tag}`}
               >
                 #{tag.replace(/\s+/g, "")}
-              </span>
+              </button>
             ))}
           </div>
 
@@ -207,6 +215,25 @@ export function ProjectModal({
               />
               {saved ? "Tersimpan" : "Simpan"}
             </button>
+            {project.url && (
+              <button
+                type="button"
+                onClick={() => onVisit(project.url!)}
+                className={cn(
+                  "group/btn inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2 text-[11px] font-semibold transition-all duration-200 active:scale-[0.98]",
+                  planned
+                    ? "border-butter bg-card text-butter-deep hover:border-butter-deep hover:bg-butter/20"
+                    : "border-ink bg-ink text-white hover:bg-ink-soft"
+                )}
+              >
+                Kunjungi Project
+                <Icon
+                  name="arrow-up-right"
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-px group-hover/btn:-translate-y-px"
+                  strokeWidth={2}
+                />
+              </button>
+            )}
             <button
               type="button"
               onClick={onClose}

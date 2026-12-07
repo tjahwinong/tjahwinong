@@ -35,7 +35,10 @@ export type IconName =
   | "lock"
   | "link"
   | "sun"
-  | "moon";
+  | "moon"
+  | "palette"
+  | "game"
+  | "info";
 
 const paths: Record<IconName, React.ReactNode> = {
   code: (
@@ -261,6 +264,28 @@ const paths: Record<IconName, React.ReactNode> = {
   moon: (
     <>
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </>
+  ),
+  palette: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 2v5M12 17v5M2 12h5M17 12h5M4.93 4.93l3.54 3.54M15.53 15.53l3.54 3.54M4.93 19.07l3.54-3.54M15.53 8.47l3.54-3.54" />
+    </>
+  ),
+  game: (
+    <>
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="M8 10h8M8 14h8" />
+      <circle cx="8" cy="8" r="1.5" />
+      <circle cx="16" cy="8" r="1.5" />
+      <circle cx="8" cy="16" r="1.5" />
+      <circle cx="16" cy="16" r="1.5" />
+    </>
+  ),
+  info: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4M12 8h.01" />
     </>
   ),
 };

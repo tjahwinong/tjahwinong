@@ -61,6 +61,14 @@ export default function App() {
   const [theme, setTheme] = useState<"light" | "dark">(loadTheme);
   const searchRef = useRef<HTMLInputElement>(null);
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const searchParam = params.get("search");
+    if (searchParam) {
+      setQuery(searchParam);
+    }
+  }, []);
+
   const featured = projects.find((project) => project.featured) ??
     projects.find((project) => project.status !== "Planned") ??
     projects[0];
@@ -205,9 +213,20 @@ export default function App() {
     setTheme((prev) => (prev === "light" ? "dark" : "light"));
   };
 
+  const updateQuery = (value: string) => {
+    setQuery(value);
+    const params = new URLSearchParams(window.location.search);
+    if (value) {
+      params.set("search", value);
+    } else {
+      params.delete("search");
+    }
+    window.history.replaceState({}, "", `${window.location.pathname}${params.toString() ? `?${params.toString()}` : ""}`);
+  };
+
   const resetFilters = () => {
     setActiveFilter("all");
-    setQuery("");
+    updateQuery("");
     setStatus("all");
   };
 
@@ -273,7 +292,7 @@ export default function App() {
           >
             <Toolbar
               query={query}
-              onQueryChange={setQuery}
+              onQueryChange={updateQuery}
               status={status}
               onStatusChange={setStatus}
               active={activeFilter}
@@ -466,6 +485,7 @@ export default function App() {
           saved={saved.includes(selected.id)}
           onClose={() => setSelected(null)}
           onToggleSave={toggleSave}
+          onVisit={(url) => window.open(url, "_blank", "noopener,noreferrer")}
         />
       )}
 

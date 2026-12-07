@@ -80,7 +80,7 @@ export const projects: Project[] = [
     status: "Beta",
     icon: "code",
     accent: "butter",
-    tags: ["JavaScript", "Playground", "Interaktif"],
+    tags: ["JavaScript", "Playground", "Interaktif", "Latihan"],
     highlights: [
       "Editor kode dengan highlight sederhana",
       "Preview hasil real-time",
@@ -93,21 +93,21 @@ export const projects: Project[] = [
     id: "html-css-guide",
     name: "html-css-guide",
     description:
-      "Panduan ringkas HTML & CSS untuk pemula. Dijelaskan bertahap dengan contoh kode yang mudah dicoba.",
+      "Panduan lengkap HTML & CSS untuk pemula. Dijelaskan bertahap dengan contoh kode yang mudah dicoba.",
     longDescription:
       "Kumpulan catatan dan referensi HTML & CSS yang saya rapikan dari proses belajar. Disusun dari konsep paling dasar sampai layout yang sering dipakai, lengkap dengan contoh yang bisa langsung dicoba di browser.",
     category: "coding",
     status: "Progress",
     icon: "book",
     accent: "peach",
-    tags: ["HTML", "CSS", "Pemula"],
+    tags: ["HTML", "CSS", "Pemula", "Belajar"],
     highlights: [
       "Materi dasar HTML & CSS yang runtut",
       "Contoh kode siap pakai",
       "Catatan layout flexbox dan grid",
     ],
     year: "2024",
-    url: "https://htmlcss.kaderjenengan.xyz",
+    url: "https://html-css-guide.kaderjenengan.xyz",
   },
   {
     id: "html-css-crash-course",
@@ -120,7 +120,7 @@ export const projects: Project[] = [
     status: "Beta",
     icon: "play",
     accent: "rose",
-    tags: ["Course", "CSS", "Project"],
+    tags: ["Course","HTML", "CSS", "Belajar"],
     highlights: [
       "Alur belajar terstruktur per sesi",
       "Studi kasus landing page",
@@ -140,7 +140,7 @@ export const projects: Project[] = [
     status: "Beta",
     icon: "terminal",
     accent: "sage",
-    tags: ["Linux", "CLI", "Referensi"],
+    tags: ["Linux", "CLI", "Referensi", "Terminal"],
     highlights: [
       "Perintah dasar sampai lanjutan",
       "Contoh pemakaian nyata",
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     status: "Planned",
     icon: "database",
     accent: "sky",
-    tags: ["Database", "SQL", "Latihan"],
+    tags: ["Database", "SQL", "Latihan", "Belajar"],
     highlights: [
       "Studi kasus data toko dan sekolah",
       "Query bertingkat dari mudah ke sulit",
@@ -179,7 +179,7 @@ export const projects: Project[] = [
     status: "Beta",
     icon: "keyboard",
     accent: "rose",
-    tags: ["Typing", "WPM", "Latihan"],
+    tags: ["Typing", "WPM", "Latihan", "Belajar"],
     highlights: [
       "Hitungan WPM dan akurasi akurat",
       "Teks bahasa Indonesia pilihan",
@@ -220,7 +220,7 @@ export const projects: Project[] = [
     status: "Beta",
     icon: "palette",
     accent: "lilac",
-    tags: ["Fraktal", "Warna", "Interaktif", "Iseng"],
+    tags: ["Fraktal", "Warna", "Game", "Iseng"],
     highlights: [
       "Fraktal warna responsif ke kursor",
       "Efek visual berubah saat klik",
@@ -261,7 +261,7 @@ export const projects: Project[] = [
     status: "Beta",
     icon: "clipboard",
     accent: "butter",
-    tags: ["Excel", "Tantangan", "Latihan"],
+    tags: ["Excel", "Tantangan", "Latihan", "Belajar"],
     highlights: [
       "Soal bertingkat dengan file latihan",
       "Pembahasan langkah demi langkah",

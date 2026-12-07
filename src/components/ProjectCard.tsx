@@ -93,12 +93,18 @@ export function ProjectCard({
 
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
         {project.tags.slice(0, 3).map((tag) => (
-          <span
+          <button
             key={tag}
-            className="rounded-md border border-line bg-paper px-1.5 py-[3px] text-[9.5px] font-medium leading-none text-muted"
+            type="button"
+            onClick={() => {
+              const query = tag.replace(/\s+/g, "");
+              window.location.href = `/?search=${encodeURIComponent(query)}`;
+            }}
+            className="rounded-md border border-line bg-paper px-1.5 py-[3px] text-[9.5px] font-medium leading-none text-muted transition hover:border-ink hover:text-ink hover:bg-card active:scale-95"
+            aria-label={`Cari project dengan tag ${tag}`}
           >
             {tag}
-          </span>
+          </button>
         ))}
       </div>
 
