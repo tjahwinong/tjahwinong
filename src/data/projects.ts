@@ -231,6 +231,26 @@ export const projects: Project[] = [
     url: "https://orkestra.kaderjenengan.xyz",
   },
   {
+    id: "lupa",
+    name: "Lupa",
+    description:
+      "Game sederhana untuk menguji ingatan dan fokus. Cocok buat iseng sambil melatih otak.",
+    longDescription:
+      "Lupa adalah game memori ringan yang dibuat untuk mengisi waktu luang sambil melatih konsentrasi. Aturannya sederhana, tapi bisa bikin nagih. Dibuat karena penasaran dan iseng.",
+    category: "fun",
+    status: "Beta",
+    icon: "game",
+    accent: "peach",
+    tags: ["Game", "Memori", "Hiburan", "Iseng"],
+    highlights: [
+      "Tingkat kesulitan yang bertambah",
+      "Tampilan minimalis dan responsif",
+      "Bisa dimainkan tanpa akun",
+    ],
+    year: "2026",
+    url: "https://lupa.kaderjenengan.xyz",
+  },
+  {
     id: "tantangan-excel",
     name: "Tantangan Excel",
     description:
