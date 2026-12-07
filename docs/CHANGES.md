@@ -128,6 +128,61 @@ npm run build
 
 ---
 
+## [Unreleased] - 2026-12-07
+
+### Project URLs & Data Updates
+- Added `url?: string` field to Project interface (`src/data/projects.ts:24`)
+- Added "Progress" status type (`src/data/projects.ts:5`)
+- Updated all project URLs to use `kaderjenengan.xyz` domain (fix typo from `kaderjengengan.xyz`):
+
+| Project | URL | Status |
+|---------|-----|--------|
+| livejs | https://livejs.kaderjenengan.xyz | Beta |
+| html-css-guide | https://htmlcss.kaderjenengan.xyz | Progress |
+| html-css-crash-course | https://htmlcss.kaderjenengan.xyz | Beta |
+| linux-command | https://linux-command.kaderjenengan.xyz | Beta |
+| sql | — | Planned |
+| latihan-ngetik | https://ngetik.kaderjenengan.xyz | Beta |
+| word-excel | **Removed** (replaced by tantangan-excel) | — |
+| bojo | https://bojo.kaderjenengan.xyz | Beta |
+| orkestra | https://orkestra.kaderjenengan.xyz | Beta |
+| tantangan-excel | https://tantangan-excel.kaderjenengan.xyz | **Beta** (was Planned) |
+| tantangan-word | — | Planned |
+
+- Moved `tantangan-excel` from `roadmap` → `productivity` category
+- Marked `orkestra` and `tantangan-excel` as `featured: true`
+- Updated `orkestra` description: now "fraktal warna interaktif" (was color palette tool)
+- Added "Iseng" tag to `bojo` project
+- Changed `sql` status: Beta → Planned
+
+### ProjectCard — Dual Button Actions
+- Added "Detail" button → opens modal (longDescription, highlights, tags)
+- Added "Kunjungi Project" button → opens project URL in new tab (`target="_blank" rel="noopener,noreferrer`)
+- "Kunjungi Project" only renders when `project.url` exists
+- Fixed: `onVisit` prop was defined but not destructured in component
+
+### Theme Default — Light Mode
+- Changed default theme from `prefers-color-scheme: dark` → `"light"` in `loadTheme()` (`src/App.tsx:26`)
+- User preference in localStorage still respected
+
+### Files Modified
+
+| File | Changes |
+|------|---------|
+| `src/data/projects.ts` | Added `url` field, `Progress` status, 11 project updates, removed word-excel, updated statusStyles for Progress |
+| `src/components/ProjectCard.tsx` | Added `onVisit` prop, dual buttons (Detail + Kunjungi Project) |
+| `src/App.tsx` | Pass `onVisit` to ProjectCard, default theme = light |
+| `docs/CHANGES.md` | This changelog entry |
+
+### Build Verification
+```bash
+npm run build
+# ✓ built in 2.45s
+# dist/index.html  431.83 kB │ gzip: 174.50 kB
+```
+
+---
+
 ## Previous History
 
 ### Original Project (rakahub)

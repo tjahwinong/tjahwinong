@@ -13,6 +13,7 @@ interface ProjectCardProps {
   index: number;
   onOpen: (project: Project) => void;
   onToggleSave: (project: Project) => void;
+  onVisit: (url: string) => void;
 }
 
 export function ProjectCard({
@@ -21,6 +22,7 @@ export function ProjectCard({
   index,
   onOpen,
   onToggleSave,
+  onVisit,
 }: ProjectCardProps) {
   const accent = accentStyles[project.accent];
   const category = categoryById(project.category);
@@ -109,23 +111,43 @@ export function ProjectCard({
             <span className="tabular-nums">{project.year}</span>
           </span>
 
-          <button
-            type="button"
-            onClick={() => onOpen(project)}
-            className={cn(
-              "group/btn inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10.5px] font-semibold transition-all duration-200 active:scale-[0.98]",
-              planned
-                ? "border-butter bg-card text-butter-deep hover:border-butter-deep hover:bg-butter/20"
-                : "border-line bg-paper text-ink hover:border-ink hover:bg-ink hover:text-white"
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onOpen(project)}
+              className={cn(
+                "group/btn inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10.5px] font-semibold transition-all duration-200 active:scale-[0.98]",
+                "border-line bg-paper text-ink hover:border-ink hover:bg-ink hover:text-white"
+              )}
+            >
+              Detail
+              <Icon
+                name="info"
+                className="h-3 w-3 transition-transform duration-200 group-hover/btn:translate-x-px group-hover/btn:-translate-y-px"
+                strokeWidth={2}
+              />
+            </button>
+
+            {project.url && (
+              <button
+                type="button"
+                onClick={() => onVisit(project.url!)}
+                className={cn(
+                  "group/btn inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10.5px] font-semibold transition-all duration-200 active:scale-[0.98]",
+                  planned
+                    ? "border-butter bg-card text-butter-deep hover:border-butter-deep hover:bg-butter/20"
+                    : "border-ink bg-ink text-white hover:bg-ink-soft"
+                )}
+              >
+                Kunjungi Project
+                <Icon
+                  name="arrow-up-right"
+                  className="h-3 w-3 transition-transform duration-200 group-hover/btn:translate-x-px group-hover/btn:-translate-y-px"
+                  strokeWidth={2}
+                />
+              </button>
             )}
-          >
-            {planned ? "Lihat Rencana" : "Kunjungi Project"}
-            <Icon
-              name={planned ? "clock" : "arrow-up-right"}
-              className="h-3 w-3 transition-transform duration-200 group-hover/btn:translate-x-px group-hover/btn:-translate-y-px"
-              strokeWidth={2}
-            />
-          </button>
+          </div>
         </div>
       </div>
     </article>

@@ -2,7 +2,7 @@ import type { IconName } from "../components/Icon";
 
 export type CategoryId = "coding" | "productivity" | "fun" | "roadmap";
 
-export type Status = "Live" | "Beta" | "Completed" | "Planned";
+export type Status = "Live" | "Beta" | "Completed" | "Planned" | "Progress";
 
 export type Accent = "sage" | "peach" | "butter" | "sky" | "lilac" | "rose";
 
@@ -21,6 +21,7 @@ export interface Project {
   highlights: string[];
   year: string;
   featured?: boolean;
+  url?: string;
 }
 
 export interface Category {
@@ -86,6 +87,7 @@ export const projects: Project[] = [
       "Kumpulan snippet untuk mulai cepat",
     ],
     year: "2025",
+    url: "https://livejs.kaderjenengan.xyz",
   },
   {
     id: "html-css-guide",
@@ -95,7 +97,7 @@ export const projects: Project[] = [
     longDescription:
       "Kumpulan catatan dan referensi HTML & CSS yang saya rapikan dari proses belajar. Disusun dari konsep paling dasar sampai layout yang sering dipakai, lengkap dengan contoh yang bisa langsung dicoba di browser.",
     category: "coding",
-    status: "Beta",
+    status: "Progress",
     icon: "book",
     accent: "peach",
     tags: ["HTML", "CSS", "Pemula"],
@@ -105,6 +107,7 @@ export const projects: Project[] = [
       "Catatan layout flexbox dan grid",
     ],
     year: "2024",
+    url: "https://htmlcss.kaderjenengan.xyz",
   },
   {
     id: "html-css-crash-course",
@@ -124,6 +127,7 @@ export const projects: Project[] = [
       "Latihan kecil di setiap materi",
     ],
     year: "2025",
+    url: "https://htmlcss.kaderjenengan.xyz",
   },
   {
     id: "linux-command",
@@ -143,6 +147,7 @@ export const projects: Project[] = [
       "Struktur navigasi yang cepat",
     ],
     year: "2024",
+    url: "https://linux-command.kaderjenengan.xyz",
   },
   {
     id: "sql",
@@ -152,7 +157,7 @@ export const projects: Project[] = [
     longDescription:
       "Ruang latihan SQL dengan studi kasus yang dibuat senyata mungkin. Mulai dari mengambil data sederhana, memfilter, mengelompokkan, sampai menggabungkan tabel. Cocok untuk menemani belajar analisis data atau persiapan interview.",
     category: "coding",
-    status: "Beta",
+    status: "Planned",
     icon: "database",
     accent: "sky",
     tags: ["Database", "SQL", "Latihan"],
@@ -181,26 +186,9 @@ export const projects: Project[] = [
       "Riwayat skor terbaik tersimpan",
     ],
     year: "2025",
+    url: "https://ngetik.kaderjenengan.xyz",
   },
-  {
-    id: "word-excel",
-    name: "Word-Excel",
-    description:
-      "Kumpulan tutorial praktis Microsoft Word & Excel untuk kebutuhan kerja dan tugas sehari-hari.",
-    longDescription:
-      "Catatan tutorial Word dan Excel yang sering saya ajarkan: merapikan dokumen, membuat rumus, sampai menyusun laporan sederhana. Ditulis dengan langkah yang pendek dan jelas agar mudah diikuti.",
-    category: "productivity",
-    status: "Planned",
-    icon: "table",
-    accent: "sage",
-    tags: ["Office", "Tutorial", "Rumus"],
-    highlights: [
-      "Langkah tutorial dengan gambar",
-      "Rumus Excel siap salin",
-      "Tips merapikan dokumen Word",
-    ],
-    year: "2024",
-  },
+
   {
     id: "bojo",
     name: "Bojo",
@@ -212,52 +200,56 @@ export const projects: Project[] = [
     status: "Beta",
     icon: "heart",
     accent: "peach",
-    tags: ["Game", "Seru", "Hiburan"],
+    tags: ["Game", "Seru", "Hiburan", "Iseng"],
     highlights: [
       "Pertanyaan receh yang selalu ganti",
       "Tampilan ringan di ponsel",
       "Bisa dimainkan tanpa akun",
     ],
     year: "2025",
+    url: "https://bojo.kaderjenengan.xyz",
   },
   {
     id: "orkestra",
     name: "Orkestra",
     description:
-      "Mainkan alat musik virtual dan susun nada sederhana langsung dari browser. Murni untuk bersenang-senang.",
+      "Fraktal warna interaktif yang berubah mengikuti gerakan kursor dan klik mouse. Murni iseng visual yang memuaskan.",
     longDescription:
-      "Orkestra adalah mainan musik di browser. Sentuh atau tekan untuk memainkan nada dari beberapa instrumen, lalu susun ritme kecil milik sendiri. Dibuat untuk memuaskan rasa penasaran sekaligus menghibur.",
+      "Orkestra adalah eksperimen visual kecil: fraktal warna yang hidup dan bereaksi saat kamu menggeser kursor atau mengeklik. Tidak ada fungsi produktif, tidak ada palet yang disimpan — hanya pola warna yang mengalir dan berubah, menciptakan suasana yang menenangkan dan menyenangkan untuk ditonton.",
     category: "fun",
     status: "Beta",
-    icon: "music",
+    icon: "palette",
     accent: "lilac",
-    tags: ["Musik", "Interaktif", "Kreatif"],
+    tags: ["Fraktal", "Warna", "Interaktif", "Iseng"],
     highlights: [
-      "Beberapa instrumen virtual",
-      "Papan nada yang responsif",
-      "Rekam komposisi kecilmu",
+      "Fraktal warna responsif ke kursor",
+      "Efek visual berubah saat klik",
+      "Ringan, tanpa setup, buat iseng",
     ],
     year: "2026",
     featured: true,
+    url: "https://orkestra.kaderjenengan.xyz",
   },
   {
     id: "tantangan-excel",
     name: "Tantangan Excel",
     description:
-      "Bank soal tantangan Excel bertingkat, dari rumus dasar sampai pivot table. Masih dalam tahap perencanaan.",
+      "Bank soal tantangan Excel bertingkat, dari rumus dasar sampai pivot table. Fokus pada pemecahan masalah nyata di dunia kerja.",
     longDescription:
-      "Rencana project berisi soal latihan Excel bertingkat yang bisa dikerjakan siapa saja. Fokusnya pada pemecahan masalah nyata di dunia kerja, bukan sekadar menghafal rumus. Saat ini saya sedang menyusun kurikulum dan kumpulan datanya.",
-    category: "roadmap",
-    status: "Planned",
+      "Kumpulan soal latihan Excel bertingkat yang bisa dikerjakan siapa saja. Fokusnya pada pemecahan masalah nyata di dunia kerja, bukan sekadar menghafal rumus. Disertai file latihan dan pembahasan langkah demi langkah.",
+    category: "productivity",
+    status: "Beta",
     icon: "clipboard",
     accent: "butter",
-    tags: ["Excel", "Tantangan", "Rencana"],
+    tags: ["Excel", "Tantangan", "Latihan"],
     highlights: [
       "Soal bertingkat dengan file latihan",
       "Pembahasan langkah demi langkah",
       "Papan progres dan pencapaian",
     ],
     year: "2026",
+    featured: true,
+    url: "https://tantangan-excel.kaderjenengan.xyz",
   },
   {
     id: "tantangan-word",
@@ -299,6 +291,10 @@ export const statusStyles: Record<
   Planned: {
     className: "border-lilac bg-lilac/30 text-lilac-deep",
     dot: "bg-lilac-deep",
+  },
+  Progress: {
+    className: "border-peach bg-peach/30 text-peach-deep",
+    dot: "bg-peach-deep",
   },
 };
 

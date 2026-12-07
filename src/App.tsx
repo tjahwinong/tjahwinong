@@ -23,7 +23,7 @@ function loadTheme(): "light" | "dark" {
   try {
     const stored = window.localStorage.getItem(THEME_KEY);
     if (stored === "light" || stored === "dark") return stored;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return "light";
   } catch {
     return "light";
   }
@@ -339,6 +339,7 @@ export default function App() {
                             index={index}
                             onOpen={setSelected}
                             onToggleSave={toggleSave}
+                            onVisit={(url) => window.open(url, "_blank", "noopener,noreferrer")}
                           />
                         ))}
                       </div>
