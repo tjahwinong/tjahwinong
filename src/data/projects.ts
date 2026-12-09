@@ -227,7 +227,7 @@ export const projects: Project[] = [
       "Ringan, tanpa setup, buat iseng",
     ],
     year: "2026",
-    featured: true,
+    featured: false,
     url: "https://orkestra.kaderjenengan.xyz",
   },
   {
