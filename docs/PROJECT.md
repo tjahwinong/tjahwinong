@@ -45,7 +45,8 @@ src/
 │   ├── Toolbar.tsx         # Search, status filter, category chips
 │   ├── Hero.tsx            # Featured project showcase
 │   ├── ProjectCard.tsx     # Project grid card
-│   └── ProjectModal.tsx    # Project detail modal
+│   ├── ProjectModal.tsx    # Project detail modal
+│   └── ThemeToggle.tsx     # Light/dark mode toggle
 ├── assets/
 │   ├── avatar.jpg
 │   └── avatardefault.jpg
@@ -70,6 +71,8 @@ interface Project {
   tags: string[];          // Technology/category tags
   highlights: string[];    // Feature bullet points
   year: string;            // Release/planned year
+  url?: string;            // Live project URL (optional)
+  featured?: boolean;      // Selected for Hero section
 }
 ```
 
@@ -88,6 +91,7 @@ interface Category {
 ### Status Types
 - **Live** — Published, accessible
 - **Beta** — Functional, testing phase (current default for active projects)
+- **Progress** — Sedang dikerjakan, sebagian fitur sudah bisa diakses
 - **Completed** — Finished, no active development
 - **Planned** — In roadmap, not started
 
@@ -103,21 +107,24 @@ interface Category {
 
 ---
 
-## Current Project Inventory (12 projects)
+## Current Project Inventory (11 projects)
 
-| ID | Name | Category | Status | Year |
-|----|------|----------|--------|------|
-| livejs | LiveJS | coding | Beta | 2025 |
-| html-css-guide | HTML & CSS Guide | coding | Beta | 2024 |
-| html-css-crash-course | HTML & CSS Crash Course | coding | Beta | 2025 |
-| linux-command | Linux Command Reference | coding | Beta | 2024 |
-| sql | SQL Practice | coding | Beta | 2025 |
-| latihan-ngetik | Typing Practice | productivity | Beta | 2025 |
-| word-excel | Word & Excel Tutorials | productivity | **Planned** | 2024 |
-| bojo | Bojo Game | fun | Beta | 2025 |
-| orkestra | Orkestra Music | fun | Beta | 2026 |
-| tantangan-excel | Excel Challenges | roadmap | Planned | 2026 |
-| tantangan-word | Word Challenges | roadmap | Planned | 2026 |
+| ID | Name | Category | Status | Year | URL |
+|----|------|----------|--------|------|-----|
+| livejs | LiveJS | coding | Beta | 2025 | https://livejs.kaderjenengan.xyz |
+| html-css-guide | html-css-guide | coding | Progress | 2024 | https://htmlcss.kaderjenengan.xyz |
+| html-css-crash-course | html-css-crash-course | coding | Beta | 2025 | https://htmlcss.kaderjenengan.xyz |
+| linux-command | linux-command | coding | Beta | 2024 | https://linux-command.kaderjenengan.xyz |
+| sql | Sql | coding | Planned | 2025 | — |
+| latihan-ngetik | Latihan Ngetik | productivity | Beta | 2025 | https://ngetik.kaderjenengan.xyz |
+| bojo | Bojo | fun | Beta | 2025 | https://bojo.kaderjenengan.xyz |
+| orkestra | Orkestra | fun | Beta | 2026 | https://orkestra.kaderjenengan.xyz |
+| lupa | Lupa | fun | Beta | 2026 | https://lupa.kaderjenengan.xyz |
+| tantangan-excel | Tantangan Excel | productivity | Beta | 2026 | https://tantangan-excel.kaderjenengan.xyz |
+| tantangan-word | Tantangan Word | roadmap | Planned | 2026 | — |
+
+**Status distribution:** 8 Beta · 1 Progress · 2 Planned
+**Featured project:** Tantangan Excel (`featured: true`)
 
 ---
 
@@ -127,9 +134,12 @@ interface Category {
 - [x] Responsive layout (desktop sidebar + mobile drawer)
 - [x] Category navigation with project counts
 - [x] Real-time search (name, description, tags, category)
-- [x] Status filter (Live/Beta/Completed/Planned)
+- [x] Status filter (Beta/Progress/Planned)
 - [x] Save/unsave projects (localStorage persistence)
 - [x] Project detail modal with highlights & tags
+- [x] Dual card actions (Detail + Kunjungi Project)
+- [x] Tag click → filtered search via URL (`?search=`)
+- [x] Light/dark mode toggle with localStorage persistence
 - [x] Featured project hero section
 - [x] Staggered entrance animations
 - [x] Keyboard shortcuts (`/` = focus search, `Esc` = close modal/drawer)

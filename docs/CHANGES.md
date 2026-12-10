@@ -4,6 +4,43 @@ All notable changes to Tjahwinong landing page.
 
 ---
 
+## [Unreleased] - 2026-12-10
+
+### Status Filter — Progress
+- Added `Progress` option to the status filter (`src/components/Toolbar.tsx:30-35`)
+- `html-css-guide` (status `Progress`) is now filterable; previously only visible under "Semua status"
+
+### Project URL Fix
+- Corrected `html-css-guide` URL: `https://html-css-guide.kaderjenengan.xyz` → `https://htmlcss.kaderjenengan.xyz` (`src/data/projects.ts:110`)
+- Matches the live domain used by `html-css-crash-course`
+
+### Documentation Sync
+- `docs/PROJECT.md`: inventory updated to 11 projects, correct statuses, added `Lupa`, removed `word-excel`, added URL column, `url`/`featured` fields, and `Progress` status
+- `docs/ROADMAP.md`: marked 1.1 (URLs) and 1.2 (status filter) as done; updated milestone table and notes
+- `docs/README.md`: updated current status and trimmed completed items from Next Steps
+- `docs/README_Project.md`: corrected category counts, total (11 projects), status filter, and doc links
+
+### Files Modified
+
+| File | Changes |
+|------|---------|
+| `src/components/Toolbar.tsx` | Added `Progress` status option |
+| `src/data/projects.ts` | Fixed `html-css-guide` URL |
+| `docs/PROJECT.md` | Inventory, data model, status types, features |
+| `docs/ROADMAP.md` | 1.1/1.2 done, milestones, notes |
+| `docs/README.md` | Current status, next steps, notes |
+| `docs/README_Project.md` | Category counts, total, status filter, doc links |
+| `docs/CHANGES.md` | This changelog entry |
+
+### Build Verification
+```bash
+npm run build
+# ✓ built in 2.52s
+# dist/index.html  434.53 kB │ gzip: 175.04 kB
+```
+
+---
+
 ## [Unreleased] - 2026-06-12
 
 ### Branding Changes

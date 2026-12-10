@@ -30,6 +30,7 @@ interface ToolbarProps {
 const statusOptions: { value: StatusFilter; label: string }[] = [
   { value: "all", label: "Semua status" },
   { value: "Beta", label: "Beta" },
+  { value: "Progress", label: "Progress" },
   { value: "Planned", label: "Planned" },
 ];
 

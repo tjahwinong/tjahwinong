@@ -18,11 +18,11 @@ Minimalist landing page showcasing personal projects across four categories:
 | Category | Projects | Focus |
 |----------|----------|-------|
 | **Edukasi IT** | 5 | JavaScript playground, HTML/CSS guides, Linux commands, SQL practice |
-| **Office & Skill** | 2 | Typing practice, Word/Excel tutorials |
-| **Fun & Hiburan** | 2 | Browser games, virtual music instruments |
-| **Roadmap** | 3 | Planned Excel/Word challenges |
+| **Office & Skill** | 2 | Typing practice, Excel challenges |
+| **Fun & Hiburan** | 3 | Browser games, interactive color fractal |
+| **Roadmap** | 1 | Planned Word challenge |
 
-**Total:** 12 projects (9 Beta, 3 Planned)
+**Total:** 11 projects (8 Beta, 1 Progress, 2 Planned)
 
 ---
 
@@ -30,13 +30,14 @@ Minimalist landing page showcasing personal projects across four categories:
 
 - **Responsive layout** — Desktop sidebar + mobile drawer navigation
 - **Real-time search** — Filter by name, description, tags, category
-- **Status filter** — Beta / Planned
+- **Status filter** — Beta / Progress / Planned
 - **Save projects** — Persisted to localStorage
-- **Project detail modal** — Highlights, tags, status
+- **Project detail modal** — Highlights, tags, status, "Kunjungi Project"
+- **Dual card actions** — Detail + Kunjungi Project
 - **Dark mode** — System preference detection, manual toggle, persisted
 - **Keyboard shortcuts** — `/` search, `Esc` close
 - **Accessibility** — Semantic HTML, ARIA labels, focus management, reduced motion
-- **Single-file build** — Self-contained HTML (~430 KB, 174 KB gzipped)
+- **Single-file build** — Self-contained HTML (~435 KB, 175 KB gzipped)
 
 ---
 
@@ -100,10 +101,10 @@ src/
 
 | Document | Description |
 |----------|-------------|
-| [`docs/PROJECT.md`](docs/PROJECT.md) | Project overview, tech stack, data model, features |
-| [`docs/CHANGES.md`](docs/CHANGES.md) | Complete changelog |
-| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Development plan with milestones |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Technical architecture deep-dive |
+| [`docs/PROJECT.md`](PROJECT.md) | Project overview, tech stack, data model, features |
+| [`CHANGES.md`](CHANGES.md) | Complete changelog |
+| [`ROADMAP.md`](ROADMAP.md) | Development plan with milestones |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Technical architecture deep-dive |
 
 ---
 

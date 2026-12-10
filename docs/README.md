@@ -33,8 +33,8 @@ npm run preview
 ## 📦 Current Status
 
 - **Version:** 0.0.0 (pre-release)
-- **Projects:** 12 (9 Beta, 3 Planned)
-- **Build:** ✅ Passing (~430 KB, 175 KB gzipped)
+- **Projects:** 11 (8 Beta, 1 Progress, 2 Planned)
+- **Build:** ✅ Passing (434.53 KB, 175.04 KB gzipped)
 - **Brand:** Tjahwinong / L. Haryanto
 - **Contact:** halo@tjahwinong.id
 
@@ -42,13 +42,13 @@ npm run preview
 
 ## 🗺️ Next Steps (Priority Order)
 
-1. **Add project URLs** — Wire "Kunjungi Project" buttons
-2. **Fix status filters** — Match actual Beta/Planned statuses
-3. **Dynamic featured project** — Replace hardcoded Orkestra
-4. **SEO meta tags** — Open Graph, Twitter Cards, JSON-LD
-5. **Dark mode** — CSS variables + toggle + persistence
-6. **Search highlighting** — Better UX for search results
-7. **Analytics** — Privacy-friendly tracking
+1. **SEO meta tags** — Open Graph, Twitter Cards, JSON-LD, sitemap & robots
+2. **Search highlighting** — Better UX for search results
+3. **Keyboard shortcuts help** — `?` overlay + `←/→` di modal
+4. **Analytics** — Privacy-friendly tracking
+5. **`repoUrl` + "Lihat Kode"** — Tautan ke repository project
+6. **PWA & performance** — Manifest, service worker, optimasi gambar
+7. **i18n** — English translation toggle
 
 See [`ROADMAP.md`](ROADMAP.md) for detailed plan.
 
@@ -56,7 +56,7 @@ See [`ROADMAP.md`](ROADMAP.md) for detailed plan.
 
 ## 📝 Notes
 
-- All documentation written 2026-06-12
+- Documentation awal ditulis 2026-06-12, disinkronkan dengan kode aktual pada 2026-12-10
 - Reflects state after branding changes (rakahub → tjahwinong, Raka Putra → L. Haryanto)
-- Status updates: all Live/Completed → Beta, word-excel → Planned
+- Status: 8 Beta, 1 Progress, 2 Planned; `word-excel` sudah dihapus, project `Lupa` ditambahkan
 - Contact form deferred — keeping mailto for now

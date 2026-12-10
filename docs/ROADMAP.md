@@ -21,26 +21,31 @@ interface Project {
 ```
 
 **Tasks:**
-- [ ] Add `url`, `repoUrl`, `featured` to Project type
-- [ ] Update all 12 projects with actual URLs (when available)
-- [ ] Update `ProjectCard.tsx` — wire "Kunjungi Project" to `project.url`
-- [ ] Update `ProjectModal.tsx` — add "Buka Project" + "Lihat Kode" buttons
-- [ ] Handle missing URLs gracefully (disable button, show "Coming Soon")
+- [x] Add `url`, `featured` to Project type (`repoUrl` masih pending)
+- [x] Update project URLs (9 dari 11 project sudah punya URL)
+- [x] Update `ProjectCard.tsx` — wire "Kunjungi Project" to `project.url`
+- [x] Update `ProjectModal.tsx` — tombol "Kunjungi Project" ke `project.url`
+- [ ] Add `repoUrl` + tombol "Lihat Kode" (pending)
+- [x] Handle missing URLs gracefully — tombol disembunyikan bila `url` kosong
+
+**Status:** ✅ Sebagian besar DONE (2026-12-07) — tinggal `repoUrl`.
 
 ---
 
-### 1.2 Fix Status Filter Options
+### 1.2 Fix Status Filter Options ✅ DONE (2026-12-07)
 **Problem:** Toolbar shows "Live", "Completed" but no projects use these statuses.
 
-**Solution:** Update `Toolbar.tsx:30-36` to match actual statuses:
+**Solution:** Updated `Toolbar.tsx:30-35` to match actual statuses:
 ```typescript
 const statusOptions: { value: StatusFilter; label: string }[] = [
   { value: "all", label: "Semua status" },
   { value: "Beta", label: "Beta" },
+  { value: "Progress", label: "Progress" },
   { value: "Planned", label: "Planned" },
-  // Remove Live, Completed until needed
+  // Live & Completed removed until needed
 ];
 ```
+**Note:** opsi `Progress` ditambahkan (2026-12-10) karena `html-css-guide` memakai status ini.
 
 ---
 
@@ -270,8 +275,8 @@ Track events (privacy-friendly, no cookies):
 
 | Milestone | Target | Status |
 |-----------|--------|--------|
-| Add project URLs | Week 1 | 🔄 Planned |
-| Fix status filters | Week 1 | ✅ Done (2026-06-12) |
+| Add project URLs | Week 1 | ✅ URLs done · `repoUrl` pending |
+| Fix status filters | Week 1 | ✅ Done (2026-06-12, +Progress 2026-12-10) |
 | Dynamic featured project | Week 1 | ✅ Done (2026-06-12) |
 | SEO meta tags (OG, Twitter) | Week 2 | 🔄 Planned |
 | JSON-LD structured data | Week 2 | 🔄 Planned |
@@ -289,7 +294,7 @@ Track events (privacy-friendly, no cookies):
 ## Notes
 
 - **Priority order** reflects user value vs. effort
-- **URLs for projects** are blocking — need actual deployed URLs before Phase 1 complete
+- **URLs for projects** sudah terisi (9/11); `repoUrl` dan tombol "Lihat Kode" masih pending
 - **Dark mode** is independent, can be done anytime
 - **SEO** becomes critical once project URLs exist
 - Keep bundle size < 500 KB gzipped as constraint

@@ -107,7 +107,7 @@ export const projects: Project[] = [
       "Catatan layout flexbox dan grid",
     ],
     year: "2024",
-    url: "https://html-css-guide.kaderjenengan.xyz",
+    url: "https://htmlcss.kaderjenengan.xyz",
   },
   {
     id: "html-css-crash-course",
