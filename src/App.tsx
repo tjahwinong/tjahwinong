@@ -429,7 +429,7 @@ export default function App() {
                   <Icon name="instagram" className="h-3.5 w-3.5" />
                 </a>
                 <a
-                  href="mailto:halo@tjahwinong.id"
+                  href="mailto:ngobrol@kaderjenengan.xyz"
                   className="inline-flex items-center gap-1.5 rounded-lg border border-[#e5e2d8] bg-white px-2.5 py-1.5 text-[10px] font-medium text-[#7b8177] transition hover:text-ink"
                 >
                   <Icon name="mail" className="h-3 w-3" />

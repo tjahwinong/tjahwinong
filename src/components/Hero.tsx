@@ -87,7 +87,7 @@ export function Hero({
               <Icon name="arrow-right" className="h-3.5 w-3.5" strokeWidth={2} />
             </button>
             <a
-              href="mailto:halo@tjahwinong.id?subject=Halo!"
+              href="mailto:ngobrol@kaderjenengan.xyz?subject=Halo!"
               className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-card/70 px-3.5 py-2.5 text-[11.5px] font-semibold text-ink backdrop-blur-sm transition hover:border-line hover:bg-card active:scale-[0.98]"
             >
               <Icon name="user" className="h-3.5 w-3.5" />

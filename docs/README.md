@@ -36,7 +36,7 @@ npm run preview
 - **Projects:** 11 (8 Beta, 1 Progress, 2 Planned)
 - **Build:** ✅ Passing (434.53 KB, 175.04 KB gzipped)
 - **Brand:** Tjahwinong / L. Haryanto
-- **Contact:** halo@tjahwinong.id
+- **Contact:** ngobrol@kaderjenengan.xyz
 
 ---
 

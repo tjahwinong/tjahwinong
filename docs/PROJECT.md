@@ -188,7 +188,7 @@ npm run preview
 - **Name:** Tjahwinong
 - **Tagline:** Ruang kecil untuk semua project
 - **Author:** L. Haryanto
-- **Email:** halo@tjahwinong.id
+- **Email:** ngobrol@kaderjenengan.xyz
 - **Color Scheme:** Paper (#f7f6f1), Ink (#20261f), Sage accent
 - **Logo:** Sparkles icon in dark green container
 

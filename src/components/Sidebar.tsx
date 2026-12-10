@@ -190,7 +190,7 @@ export function Sidebar({ active, onSelect, counts, onClose, theme, onToggleThem
               Punya ide seru? Mari bikin bareng.
             </p>
             <a
-              href="mailto:halo@tjahwinong.id?subject=Halo%2C%20mari%20berkolaborasi"
+              href="mailto:ngobrol@kaderjenengan.xyz?subject=Halo%2C%20mari%20berkolaborasi"
               className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-ink-soft px-3 py-2 text-[11.5px] font-semibold text-ink transition hover:bg-white active:scale-[0.98]"
             >
               <Icon name="mail" className="h-3.5 w-3.5" />
@@ -221,7 +221,7 @@ export function Sidebar({ active, onSelect, counts, onClose, theme, onToggleThem
             <Icon name="instagram" className="h-3.5 w-3.5" />
           </a>
           <a
-            href="mailto:halo@tjahwinong.id"
+            href="mailto:ngobrol@kaderjenengan.xyz"
             aria-label="Kirim email ke Raka"
             className="grid h-7 w-7 place-items-center rounded-lg text-muted transition hover:bg-line hover:text-ink"
           >

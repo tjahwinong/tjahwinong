@@ -6,6 +6,16 @@ All notable changes to Tjahwinong landing page.
 
 ## [Unreleased] - 2026-12-10
 
+### Contact Email Update
+- Replaced `halo@tjahwinong.id` → `ngobrol@kaderjenengan.xyz` across the app and docs
+
+| File | Changes |
+|------|---------|
+| `src/App.tsx` | Footer mailto link |
+| `src/components/Sidebar.tsx` | Collaboration CTA + mail icon mailto |
+| `src/components/Hero.tsx` | "Kenalan dulu" mailto link |
+| `docs/PROJECT.md`, `docs/README.md` | Contact/email references |
+
 ### Status Filter — Progress
 - Added `Progress` option to the status filter (`src/components/Toolbar.tsx:30-35`)
 - `html-css-guide` (status `Progress`) is now filterable; previously only visible under "Semua status"
